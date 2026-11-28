@@ -164,6 +164,7 @@ export default function BookingDetail() {
       {moveOpen && (
         <div className="card">
           <h3>Move to another slot of {booking.slot.schedule.name}</h3>
+          <p className="empty">You can book a slot until 3 hours before it starts.</p>
           {!moveSlots ? (
             <p className="loading">Loading...</p>
           ) : moveSlots.length === 0 ? (

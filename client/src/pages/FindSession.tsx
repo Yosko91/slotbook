@@ -101,6 +101,7 @@ export default function FindSession() {
   return (
     <>
       <h2>Find a session</h2>
+      <p className="empty">You can book a slot until 3 hours before it starts.</p>
       <label>
         Subject
         <select value={scheduleId ?? ""} onChange={(e) => setScheduleId(Number(e.target.value))}>
