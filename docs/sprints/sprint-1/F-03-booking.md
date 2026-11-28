@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 1.0 | 5 Nov 2026 | Yohann, Heloise | First version, before implementation. |
 | 1.1 | 23 Nov 2026 | Heloise, reviewed by Yohann | CH-09 (Lab 7): BR-10 cutoff 1 hour -> 3 hours. AC-14 and AC-18 revised, AC-66 added. Written and reviewed before the code change. |
+| 1.2 | 28 Nov 2026 | Yohann, reviewed by Heloise | CH-11 (Issue #44): the BR-10 rule is written on "Find a session" and above the move list. UI section and AC-67. Written before the code change, the rule itself does not change. |
 
 Linked requirements: FR-06, FR-07, FR-08, BR-09, BR-10, BR-11, BR-12, NFR-04. Part of R-01.
 
@@ -23,7 +24,7 @@ Dependencies. F-01, F-02 (slots must exist).
 
 ## UI
 
-"Find a session": select of schedules, table (Date, Time, Length, Tutor, Book button). Clicking Book shows under the row a topic text area with a counter and "Confirm booking" and "Cancel". 409 or 422 shows the API message in the red box and reloads the list. "My bookings": table (Date, Time, Subject, Tutor, Topic, Status, View). Empty: "You have no booking yet." "Booking detail": subject, tutor, date, time, length, topic, status, booked on.
+"Find a session": select of schedules, table (Date, Time, Length, Tutor, Book button). Clicking Book shows under the row a topic text area with a counter and "Confirm booking" and "Cancel". 409 or 422 shows the API message in the red box and reloads the list. "My bookings": table (Date, Time, Subject, Tutor, Topic, Status, View). Empty: "You have no booking yet." "Booking detail": subject, tutor, date, time, length, topic, status, booked on. (v1.2, CH-11) Under the title of "Find a session" and above the list of "Move to another slot" the page says "You can book a slot until 3 hours before it starts."
 
 ## API
 
@@ -51,8 +52,9 @@ Table Booking and enum BookingStatus (ACTIVE, CANCELLED) in migration 3. CANCELL
 | AC-17 | When two students send a booking for the same slot at the same time, exactly one gets 201 and the other gets 409, and one booking is stored. |
 | AC-18 | (v1.1) A slot that starts in less than 3 hours, or is in the past, gives 422 BOOKING_CLOSED and nothing is stored. |
 | AC-66 | (v1.1, CH-09) Boundary: a slot that starts exactly 3 hours after now can be booked (201); a slot that starts in 2 hours 59 minutes cannot (422 BOOKING_CLOSED). The check is on the backend, the client is not trusted. |
+| AC-67 | (v1.2, CH-11) "Find a session" and the move list on the booking detail show the sentence "You can book a slot until 3 hours before it starts.", so a student knows why the slots of the next 3 hours are not in the list. AC-14, AC-18 and AC-66 do not change. |
 | AC-19 | A topic shorter than 5 or longer than 200 characters gives 400 and nothing is stored. An unknown slot gives 404. |
 | AC-20 | A student sees only his own bookings. GET of another student's booking gives 404 without booking data. A tutor gets 200 for a booking of a schedule he manages and 404 for other schedules. |
 | AC-21 | A tutor cannot book (POST /api/bookings gives 403) and anonymous gets 401. |
 
-Tests: TEST-20 to TEST-31 in sts.md, and TEST-92 to TEST-97 for CH-09.
+Tests: TEST-20 to TEST-31 in sts.md, , TEST-92 to TEST-97 for CH-09 and TEST-98 for CH-11.

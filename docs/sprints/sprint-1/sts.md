@@ -1,6 +1,6 @@
 # Sprint 1 Software Test Specification
 
-Version 1.1, 23 November 2026 (CH-09, Lab 7: rows TEST-20, TEST-22, TEST-26 revised, TEST-92 to TEST-95 added; v1.0 of 5 November 2026 is in Git history). Levels: Unit (Vitest, no database), API (Vitest + Supertest on the real PostgreSQL database), E2E (Playwright, real browser, real API and database). Each API test creates its own users, schedule and slots, so tests do not depend on the seed and can run many times.
+Version 1.2, 28 November 2026 (CH-11: row TEST-98 added). Version 1.1, 23 November 2026 (CH-09, Lab 7: rows TEST-20, TEST-22, TEST-26 revised, TEST-92 to TEST-95 added; v1.0 of 5 November 2026 is in Git history). Levels: Unit (Vitest, no database), API (Vitest + Supertest on the real PostgreSQL database), E2E (Playwright, real browser, real API and database). Each API test creates its own users, schedule and slots, so tests do not depend on the seed and can run many times.
 
 | Test | AC | Level | Precondition / input | Action | Expected result |
 |---|---|---|---|---|---|
@@ -49,5 +49,6 @@ Written and reviewed before the code change. NOW is fixed in unit tests; API tes
 | TEST-96 | AC-14, AC-66 | E2E | Seeded tutor and student; tutor creates (API) one slot between now + 1 h 10 and now + 2 h 55 and one slot at now + 3 h 05 or later, inside opening hours. Run between 09:00 and 18:30 Bangkok, otherwise skipped (BR-06) | Tutor opens his schedule; student opens Find a session; student POSTs the closed slot; student books the open slot | Both Open for the tutor; student sees only the later slot; 422 BOOKING_CLOSED (3 hours message); booking of the later slot confirmed. Screenshots CH09-01 to CH09-04 |
 | TEST-97 | AC-20, AC-21 | E2E | Kevin books a slot 5 days ahead (API) | Ploy opens /bookings/:id of Kevin; tutor POSTs /api/bookings | Error shown and API 404; tutor 403 (preserved Sprint 1 behaviour). Screenshot CH09-05 |
 | TEST-95 | AC-30 | API | Student with an ACTIVE booking in 2 days; open slot of the same schedule at now + 2 h; open slot at now + 3 h 05 min | POST /api/bookings/:id/move to each | 422 BOOKING_CLOSED and old booking still ACTIVE; then 201 to the 3 h 05 min slot |
+| TEST-98 | AC-67 | E2E | Seeded student Ploy; a slot 5 days ahead booked by Ploy (API) | Ploy opens Find a session, then the detail of the booking and Move to another slot | The sentence "You can book a slot until 3 hours before it starts." is shown on both pages. Screenshots CH11-01 and CH11-02 |
 
 Preserved behaviour (regression, must stay green without change of expected results): TEST-21 to TEST-31 (topic, one booking per slot, concurrency NFR-04, ownership BR-12 / 404, roles 401/403), TEST-40 to TEST-46 (move), TEST-52 to TEST-62 (limits and filters), all auth tests, e2e/sprint1.spec.ts (TEST-71) and the Sprint 2 and 3 suites (TEST-91: all server tests and all E2E).
