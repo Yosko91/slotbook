@@ -1,0 +1,16 @@
+MC-02 and MC-03, state BEFORE the final deployment (deployed a68f7ce, revision slotbook-00006-54x). Script run from Yohann's laptop; the password is read from Secret Manager and is not printed, the cookie value is hidden.
+﻿Live checks on https://slotbook-tuorqaxbkq-as.a.run.app, 2026-11-29T15:33:28.345Z
+GET /api/version -> 200 {"commit":"a68f7ce5016da485e2913b8088cf838282495577"}
+GET /api/ready -> 200 {"status":"ready","db":"connected"}
+POST /api/auth/login (kevin@slotbook.dev) -> 200; Set-Cookie: slotbook.sid=<hidden>; Max-Age=28800; Path=/; Expires=Sun, 29 Nov 2026 23:33:32 GMT; HttpOnly; Secure; SameSite=Lax
+GET /api/bookings/mine (kevin@slotbook.dev) -> 200, 2 booking(s)
+  booking 4 status ACTIVE slot 47 start  topic "Post-deployment check CH-09: integration exercise"
+  booking 3 status ACTIVE slot 39 start  topic "MC-02 persistence check 2026-11-23T11:26"
+POST /api/auth/login (nattapong@slotbook.dev) -> 200; Set-Cookie: slotbook.sid=<hidden>; Max-Age=28800; Path=/; Expires=Sun, 29 Nov 2026 23:33:32 GMT; HttpOnly; Secure; SameSite=Lax
+GET /api/bookings/mine (nattapong@slotbook.dev) -> 200, 2 booking(s)
+  booking 1 status ACTIVE slot 31 start  topic "Review of limits before the quiz"
+  booking 2 status ACTIVE slot 38 start  topic "Review of limits before the quiz"
+POST /api/auth/login (ploy@slotbook.dev) -> 200; Set-Cookie: slotbook.sid=<hidden>; Max-Age=28800; Path=/; Expires=Sun, 29 Nov 2026 23:33:33 GMT; HttpOnly; Secure; SameSite=Lax
+GET /api/bookings/mine (ploy@slotbook.dev) -> 200, 2 booking(s)
+  booking 5 status CANCELLED slot 60 start  topic "Limits and derivatives"
+  booking 6 status CANCELLED slot 61 start  topic "Limits and derivatives"

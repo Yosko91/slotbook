@@ -1,0 +1,12 @@
+MC-03: search for passwords, keys and tokens in the tree of f7acc5c, 2026-11-29.
+$ git grep -nIiE "(password|secret|api[_-]?key|token)\s*[:=]\s*[\"'][^\"']{6,}" f7acc5c -- . ':!package-lock.json' ':!*.md'
+f7acc5c:deploy/deploy.sh:224:  run_cmd gcloud sql users create "$DB_USER" --instance="$SQL_INSTANCE" --password="<GENERATED_HEX_PASSWORD>" --project "$PROJECT_ID"
+f7acc5c:deploy/deploy.sh:231:      run_cmd gcloud sql users set-password "$DB_USER" --instance="$SQL_INSTANCE" --password="$DB_PASS" --project "$PROJECT_ID"
+f7acc5c:deploy/deploy.sh:233:      run_cmd gcloud sql users create "$DB_USER" --instance="$SQL_INSTANCE" --password="$DB_PASS" --project "$PROJECT_ID"
+f7acc5c:deploy/deploy.sh:251:    GENERATED_SEED_PASSWORD="$(openssl rand -base64 16 | tr -d '/+=' | cut -c1-14)Aa1!"
+f7acc5c:e2e/sprint1.spec.ts:7:const PASSWORD = "SlotBook!2026";
+f7acc5c:server/prisma/seed.ts:8:const LOCAL_DEMO_PASSWORD = "SlotBook!2026";
+f7acc5c:server/tests/auth.api.test.ts:31:    const res = await request(app).post("/api/auth/login").send({ email: student.email, password: "Wrong-pass1" });
+f7acc5c:server/tests/helpers.ts:7:export const TEST_PASSWORD = "Test-pass1";
+
+Reading: deploy.sh lines are a placeholder and shell variables (the passwords are generated at run time). SlotBook!2026 is the local demo password of the seed and of the Sprint 1 E2E; the seed refuses it when NODE_ENV=production (CH-05). Test-pass1 and Wrong-pass1 are test values. No production password, key or token.
