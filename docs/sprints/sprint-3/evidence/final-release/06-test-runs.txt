@@ -1,0 +1,19 @@
+Test results of the final release, copied from the GitHub logs on 2026-11-29.
+
+CI of the release PR #47, run 46227888762 on 39340d8 (2026-11-29 05:09 UTC = 12:09 Bangkok, inside the TEST-96 window):
+  ✓   1 [chromium] › e2e/ch09-cutoff.spec.ts:31:5 › TEST-96 a slot in less than 3 hours is not offered, a slot in 3 hours or more is (AC-14, AC-66) (3.2s)
+  ✓   3 [chromium] › e2e/ch11-cutoff-hint.spec.ts:12:5 › TEST-98 Find a session and the move list say that booking closes 3 hours before the start (AC-67) (2.6s)
+  16 passed (48.3s)
+TEST-89 available-slots with 500 slots: 8.8, 8.9, 9.9, 10.4, 13.1 ms, median 9.9 ms
+ Test Files  22 passed (22)
+      Tests  89 passed (89)
+
+Deploy run 46278982226 on f7acc5c (push of PR #47 into main, 2026-11-29 15:33 UTC = 22:33 Bangkok, outside the TEST-96 window):
+  -   1 [chromium] › e2e/ch09-cutoff.spec.ts:31:5 › TEST-96 a slot in less than 3 hours is not offered, a slot in 3 hours or more is (AC-14, AC-66)
+  1 skipped
+  15 passed (35.3s)
+  ✓   3 [chromium] › e2e/ch11-cutoff-hint.spec.ts:12:5 › TEST-98 Find a session and the move list say that booking closes 3 hours before the start (AC-67) (1.8s)
+Running commit: f7acc5c785ae4913e1f7edc0d4aa53741ddd34e8
+TEST-89 available-slots with 500 slots: 8.9, 9.4, 9.4, 10.0, 10.0 ms, median 9.4 ms
+      Tests  89 passed (89)
+ Test Files  22 passed (22)
